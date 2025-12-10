@@ -2,6 +2,7 @@ const input = document.querySelector("p");
 let obj = {firstNumber:"", firstOperator: "", secondNumber:"", secondOperator:""};
 let firstInputBuffer = "";
 let secondInputBuffer = "";
+let isNumber = false;
 
 function add (firstNumber, secondNumber){
     obj.firstNumber = +firstNumber + +secondNumber;
@@ -90,6 +91,7 @@ function modulo (firstNumber, secondNumber){
 function isEqualTo (firstNum, firstOperator, secondNum){
     obj.secondOperator = "=";
     operate(firstNum, firstOperator, secondNum);
+    isNumber = false;
 }
 
 function allClear(){
@@ -100,7 +102,7 @@ function allClear(){
     obj.firstOperator = "";
     obj.secondNumber = "";
     obj.secondOperator = "";
-    
+    isNumber = false;
 }
 
 function operate (firstNumber, operator, secondNumber){
@@ -147,6 +149,7 @@ function populateDisplay(){
             else if(["-","+","÷","*","=","%"].includes(e.target.innerText) && firstInputBuffer != ""){
                 obj.firstOperator = e.target.innerText;
                 obj.firstNumber = firstInputBuffer;
+                isNumber = true;
                 input.innerText = obj.firstNumber + obj.firstOperator;
                 firstInputBuffer = "";
             }
@@ -181,6 +184,30 @@ function populateDisplay(){
             obj.firstOperator = e.target.innerText;
             input.innerText = obj.firstNumber + obj.firstOperator;
             firstInputBuffer = "";
+        } else if (!isNumber){
+            obj.firstNumber = "";
+            if(e.target.innerText === "." && firstInputBuffer === ""){
+                firstInputBuffer = 0 + e.target.innerText;
+                input.innerText = firstInputBuffer;
+            }    
+            else if (e.target.innerText === "." && !firstInputBuffer.includes(".") && firstInputBuffer != ""){
+                firstInputBuffer += e.target.innerText;
+                input.innerText = firstInputBuffer;
+                
+            }
+            else if(["0","1","2","3","4","5","6","7","8","9"].includes((e.target.innerText))){
+                firstInputBuffer += e.target.innerText;
+                input.innerText = firstInputBuffer;
+                console.log(obj.firstNumber, obj.firstOperator);
+            }
+            else if(["-","+","÷","*","=","%"].includes(e.target.innerText) && firstInputBuffer != ""){
+                obj.firstOperator = e.target.innerText;
+                obj.firstNumber = firstInputBuffer;
+                input.innerText = obj.firstNumber + obj.firstOperator;
+                console.log(obj.firstNumber, obj.firstOperator);
+                firstInputBuffer = "";
+                isNumber = true;
+            }
         }
         
         
