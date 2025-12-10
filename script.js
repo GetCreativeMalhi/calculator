@@ -43,17 +43,17 @@ function multiply (firstNumber, secondNumber){
 }
 
 function divide (firstNumber, secondNumber){
-    if(firstNumber === "0" && secondNumber === "0") {
+    if(+firstNumber === 0 && +secondNumber === 0) {
         input.innerText = "indeterminate";
         obj.firstNumber = obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
-    } else if (firstNumber != "0" && secondNumber === "0"){
+    } else if (+firstNumber != 0 && +secondNumber === 0){
         input.innerText = "undefined";
         obj.firstNumber = obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
-    } else if (firstNumber === "0" && secondNumber != "0" && obj.secondOperator === "="){
+    } else if (+firstNumber === 0 && +secondNumber != 0 && obj.secondOperator === "="){
         obj.firstNumber = +firstNumber / +secondNumber;
         input.innerText = obj.firstNumber;
         obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
-    } else if (firstNumber != "0" && secondNumber != "0" && obj.secondOperator === "="){
+    } else if (+firstNumber != 0 && +secondNumber != 0 && obj.secondOperator === "="){
         obj.firstNumber = +firstNumber / +secondNumber;
         input.innerText = obj.firstNumber;
         obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
@@ -66,17 +66,17 @@ function divide (firstNumber, secondNumber){
 }
 
 function modulo (firstNumber, secondNumber){
-    if(firstNumber === "0" && secondNumber === "0") {
+    if(+firstNumber === 0 && +secondNumber === 0) {
         input.innerText = "undefined";
         obj.firstNumber = obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
-    } else if (firstNumber != "0" && secondNumber === "0"){
+    } else if (+firstNumber != 0 && +secondNumber === 0){
         input.innerText = "undefined";
         obj.firstNumber = obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
-    } else if (firstNumber === "0" && secondNumber != "0" && obj.secondOperator === "="){
+    } else if (+firstNumber === 0 && +secondNumber != 0 && obj.secondOperator === "="){
         obj.firstNumber = +firstNumber % +secondNumber;
         input.innerText = obj.firstNumber;
         obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
-    }else if (firstNumber != "0" && secondNumber != "0" && obj.secondOperator === "="){
+    }else if (+firstNumber != 0 && +secondNumber != 0 && obj.secondOperator === "="){
         obj.firstNumber = +firstNumber % +secondNumber;
         input.innerText = obj.firstNumber;
         obj.firstOperator = obj.secondNumber = obj.secondOperator = "";
